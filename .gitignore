@@ -1,0 +1,14 @@
+rasaenv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.DS_Store
+.env
+venv/
+.envrc
+*.db
+*.sqlite
+
+rasaenv/

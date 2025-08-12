@@ -1,0 +1,42 @@
+version: "3.1"
+
+stories:
+- story: greet user
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: track order without number
+  steps:
+  - intent: track_order
+  - action: order_tracking_form
+  - active_loop: order_tracking_form
+  - intent: provide_order_number
+    entities:
+      - order_number: "abc"  # Invalid (too short)
+  - action: utter_invalid_order_number
+  - active_loop: order_tracking_form
+  - intent: provide_order_number
+    entities:
+      - order_number: "123456abc"  # Valid format, but not in DB
+  - action: utter_order_not_found
+  - active_loop: order_tracking_form
+  - intent: provide_order_number
+    entities:
+      - order_number: "1234abc"  # Valid and in DB
+  - slot_was_set:
+      - order_number: "1234abc"
+  - active_loop: null
+  - action: action_track_order
+
+- story: thank you
+  steps:
+  - intent: thank_you
+  - action: utter_you_are_welcome
+
+
+- story: respond to ask_product
+  steps:
+  - intent: ask_product
+  - action: utter_ask_product  # (make sure you define this response in domain.yml)
+

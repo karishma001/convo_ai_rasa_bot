@@ -1,0 +1,47 @@
+intents:
+  - greet
+  - track_order
+  - provide_order_number
+  - thank_you
+  - ask_product
+
+entities:
+  - order_number
+
+slots:
+  order_number:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: order_number
+
+responses:
+  utter_greet:
+    - text: "Hi! How can I help you?"
+
+  utter_ask_order_number:
+    - text: "Please provide your order number."
+
+  utter_order_not_found:
+    - text: "Sorry, I couldn't find an order with that number. Would you like to try another one?"
+
+  utter_invalid_order_number:
+    - text: "⚠️ That doesn't look like a valid order number. Can you re-check?"
+
+  utter_you_are_welcome:
+    - text: "You're welcome! 😊"
+  
+  utter_ask_product:
+  - text: "Sure! What product would you like to know about?"
+
+
+actions:
+  - action_track_order
+  - validate_order_tracking_form
+
+forms:
+  order_tracking_form:
+    required_slots:
+      - order_number
+

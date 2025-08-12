@@ -1,0 +1,32 @@
+version: "3.0"
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+
+- intent: ask_product
+  examples: |
+    - I want to buy a [laptop](product)
+    - looking for [mobile](product)
+    - need [headphones](product)
+
+- intent: track_order
+  examples: |
+    - track my order [ABC12345](order_number)
+    - what's the status of order [1Z999AA10123456784](order_number)
+
+
+- intent: provide_order_number
+  examples: |
+    - [XYZ98765](order_number)
+    - my tracking number is [23dfghj](order_number)
+    
+- intent: thank_you
+  examples: |
+    - thanks
+    - thank you
+    - thanks a lot
+    - thank you very much
